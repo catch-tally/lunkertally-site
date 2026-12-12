@@ -27,7 +27,7 @@
 <body>
 <main>
   <h1>Data Sources</h1>
-  <p class="updated">LunkerTally. Version 1.3. Last updated December 8, 2026.</p>
+  <p class="updated">LunkerTally. Version 1.9. Last updated December 12, 2026.</p>
   <div class="intro">
     <p>Where the app's information comes from, and the credit each source asks for.</p>
   </div>
@@ -36,7 +36,7 @@
     <li>Weather data from MET Norway (the Norwegian Meteorological Institute), under CC BY 4.0. We turn their forecast into our own short summaries.</li>
     <li>Gusts, chance of rain and weather alerts: Data Source: Environment and Climate Change Canada, under the ECCC Data Servers End-use Licence. Alerts are shown as issued.</li>
     <li>Great Lakes water temperature from NOAA's Great Lakes Environmental Research Laboratory (GLERL).</li>
-    <li>Sun, moon and solunar times are worked out on your phone, with formulas from SunCalc (BSD licence, Vladimir Agafonkin).</li>
+    <li>Sun and moon times are worked out on your phone, with formulas from SunCalc (BSD licence, Vladimir Agafonkin).</li>
   </ul>
   <ul class="links">
     <li><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 licence</a></li>
@@ -53,14 +53,60 @@
   <ul>
     <li>Zone map: Contains information licensed under the Open Government Licence - Ontario.</li>
     <li>Lake and town names and their counties from Land Information Ontario (Geographic Names Ontario, Ontario Hydro Network, municipal boundaries), Open Government Licence - Ontario.</li>
-    <li>Drop a Pin maps come from Apple on iPhone.</li>
+    <li>The map in Drop a Pin, Fishing Spots and Home's card is drawn from open map data, on iPhone and Android: OpenFreeMap © OpenMapTiles Data from OpenStreetMap. On iPhone the Satellite view is Apple's.</li>
   </ul>
   <ul class="links">
     <li><a href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence - Ontario</a></li>
+    <li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap copyright and licence</a></li>
+    <li><a href="https://openfreemap.org/">OpenFreeMap</a></li>
+  </ul>
+  <h2>Fishing Spots</h2>
+  <p>Fishing Spots is built only from public records about places: which fish were recorded in a water and when, where fish were stocked, where the launches are, and where fish sanctuaries are. None of it comes from anyone's catches or spots in the app, and no government or mapping group named here endorses the app.</p>
+  <p>A fish listed for a water was recorded there in a public survey or stocking record, in the year shown when the record has a date. It is not a promise the fish is there now.</p>
+  <ul>
+    <li>Ontario (fish recorded by water from the Aquatic Resource Area lakes, streams and survey points, fish stocking, fishing access points, the recreational fishing regulations data, and Guide to Eating Ontario Fish locations): Contains information licensed under the Open Government Licence - Ontario.</li>
+    <li>Manitoba (waterbody data, stocking records and waterbody entry points): Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB).</li>
+    <li>British Columbia (known fish observations, and recreation sites with a boat launch): Contains information licensed under the Open Government Licence - British Columbia.</li>
+    <li>Nova Scotia (freshwater fish species distribution records and hatchery stocking records): Contains information licensed under the Open Government Licence - Nova Scotia.</li>
+    <li>Quebec (which fish were sampled in which lake or river, from the province's guide to eating sport fish; it gives no years, so a fish there reads &quot;on record&quot;): Ministère de l'Environnement, de la Lutte contre les changements climatiques, de la Protection de la biodiversité, de la Faune et des Parcs. Guide de consommation du poisson de pêche sportive en eau douce, used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed from the original: sampling stations rolled up to waters, fish names matched to the app's.</li>
+    <li>Alberta (stocked lakes and ponds, from the province's fish stocking reports): Contains information licensed under the Open Government Licence - Alberta. Boat launches in Alberta's national parks, from Parks Canada: Contains information licensed under the Open Government Licence - Canada.</li>
+    <li>Where an Ontario rule is written for an area (waters north of a highway, a watershed, a township, a park), the app works out which spots it covers from the Ontario Road Network, the Ontario Watershed Boundaries, the geographic township outlines and the provincial park boundaries: Contains information licensed under the Open Government Licence - Ontario.</li>
+    <li>Boat launches, slipways, canoe access points, backcountry portage landings, piers and fishing access points marked OpenStreetMap, everywhere in Canada: © OpenStreetMap contributors. They are kept in their own list and their own map layer, never mixed into the government lists, and that list is available under the Open Database License: email us for a copy.</li>
+    <li>Lake outlines on the map. Ontario, from the Ontario Hydro Network and the Aquatic Resource Area: Contains information licensed under the Open Government Licence - Ontario. British Columbia, from the Freshwater Atlas: Contains information licensed under the Open Government Licence - British Columbia. Manitoba, Nova Scotia and Saskatchewan, from Natural Resources Canada's CanVec hydrographic features: Contains information licensed under the Open Government Licence - Canada.</li>
+    <li>Depth lines on Ontario's inland lakes, from the province's Bathymetry lines and index (old surveys, many drawn by hand from paper maps): Contains information licensed under the Open Government Licence - Ontario. Ontario says of it: &quot;This data should never be used for navigation.&quot;</li>
+    <li>Depth lines on the Great Lakes, from NOAA's National Centers for Environmental Information (a United States government work), in metres below each lake's low water mark, not today's water level: National Geophysical Data Center, 1999. Bathymetry of Lake Erie and Lake St. Clair. National Geophysical Data Center, NOAA. doi:10.7289/V5KS6PHK National Geophysical Data Center, 1999. Bathymetry of Lake Huron. National Geophysical Data Center, NOAA. doi:10.7289/V5G15XS5 National Geophysical Data Center, 1999. Bathymetry of Lake Ontario. National Geophysical Data Center, NOAA. doi:10.7289/V56H4FBH NOAA National Centers for Environmental Information. Bathymetry of Lake Superior (3 arc-second grid, not final). https://www.ncei.noaa.gov/products/great-lakes-bathymetry NOAA says of it: &quot;Not to be used for navigation. Although these data are of high quality and useful for planning and modeling purposes, they are not suitable for navigation. For navigation, please refer to the NOS nautical chart series.&quot;</li>
+    <li>Depth lines on Alberta lakes, from the Alberta Geological Survey's lake bathymetry (worked out from each lake's surveyed water level): Alberta Energy Regulator/Alberta Geological Survey (lake bathymetry, Digital Data DIG 2008 series). Contains information licensed under the Open Government Licence - Alberta.</li>
+    <li>Depth lines on Quebec lakes, from the province's Géobase des bathymétries de lac du Québec: Ministère de l'Environnement, de la Lutte contre les changements climatiques, de la Faune et des Parcs (MELCCFP), 2025. Géobase des bathymétries de lac du Québec, used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed from the original: depth lines simplified and cut into map sheets. Quebec says of it: &quot;Ces données bathymétriques ne sont pas destinées à la navigation.&quot;</li>
+    <li>Depth lines on Manitoba lakes, from the province's Lake Information for Anglers waterbody contours: Contains information from the Government of Manitoba, licensed under the OpenMB Information and Data Use License (Manitoba.ca/OpenMB). Manitoba says of its lake maps: &quot;The information in this document is intended for angling purposes only and is not for use as a navigational aid.&quot;</li>
+    <li>The park or protected area a water or a launch sits inside, from the Canadian Protected and Conserved Areas Database (Environment and Climate Change Canada), government-owned areas only. It says where a place is, never that land is open to the public: Contains information licensed under the Open Government Licence - Canada.</li>
+    <li>Public access on a spot's card (a public launch, pier or shore access on the same water, a park along its shore, or Crown land along its shore): from the launches and access points above, the park areas above, and in Ontario Land Information Ontario's Crown land: ministry unpatented land and Crown land: MNR non-freehold dispositions (leased Crown land doesn't count): Contains information licensed under the Open Government Licence - Ontario. Crown land says the land is public, not that a road reaches it, and posted signs always win.</li>
+    <li>First Nations reserves and other Aboriginal lands, from Natural Resources Canada's Aboriginal Lands of Canada Legislative Boundaries: land inside them never counts as public access through Crown land or a park, and an access point on them only counts when its source says it is public: Contains information licensed under the Open Government Licence - Canada.</li>
+    <li>Lake and town names outside Ontario: Place names from the Canadian Geographical Names Database, Natural Resources Canada. Contains information licensed under the Open Government Licence - Canada.</li>
+    <li>How well known a town is, for sorting the list: Adapted from Statistics Canada, Population and dwelling counts: Canada and population centres (Table 98-10-0011-01) and Canada and census subdivisions (municipalities) (Table 98-10-0002-01), 2021 Census of Population. This does not constitute an endorsement by Statistics Canada of this product.</li>
+  </ul>
+  <ul class="links">
+    <li><a href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence - Ontario</a></li>
+    <li><a href="https://manitoba.ca/asset_library/en/legal/OpenMB-Information-Data-Use-Licence.pdf">OpenMB Information and Data Use Licence</a></li>
+    <li><a href="https://www2.gov.bc.ca/gov/content/data/policy-standards/open-data/open-government-licence-bc">Open Government Licence - British Columbia</a></li>
+    <li><a href="https://novascotia.ca/opendata/licence.asp">Open Government Licence - Nova Scotia</a></li>
+    <li><a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence - Canada</a></li>
+    <li><a href="https://data.ontario.ca/dataset/bathymetry-lines">Ontario's Bathymetry lines</a></li>
+    <li><a href="https://www.ncei.noaa.gov/products/great-lakes-bathymetry">NOAA Great Lakes Bathymetry</a></li>
+    <li><a href="https://open.alberta.ca/licence">Open Government Licence - Alberta</a></li>
+    <li><a href="https://ags.aer.ca/node/19976">Alberta Geological Survey lake bathymetry</a></li>
+    <li><a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a></li>
+    <li><a href="https://www.donneesquebec.ca/recherche/dataset/bathymetries-lacs">Quebec's lake bathymetry (Géobase des bathymétries de lac du Québec)</a></li>
+    <li><a href="https://open.canada.ca/data/en/dataset/6c343726-1e92-451a-876a-76e17d398a1c">Canadian Protected and Conserved Areas Database</a></li>
+    <li><a href="https://open.canada.ca/data/en/dataset/522b07b9-78e2-4819-b736-ad9208eb1067">Aboriginal Lands of Canada Legislative Boundaries</a></li>
+    <li><a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a></li>
+    <li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap copyright and licence</a></li>
+    <li><a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a></li>
   </ul>
   <h2>Fish</h2>
   <p>Fish names, French names and where each fish is found come from government open data, including Quebec's list of vertebrate wildlife (Liste de la faune vertébrée du Québec) and Wild Species 2020 from the Government of Canada.</p>
   <p>Weight estimates from a fish's length use the average length-weight formulas in Eckelbecker, Heili, Guy and Schmetterling (2023), Relative Condition Parameters for Fishes of Montana, USA, Fishes 8(1):28, under CC BY 4.0. They are an estimate for a typical fish, never a weighed one.</p>
+  <p>The fish cards (press and hold a fish on Tally) are short guides in our own words, written from public sources: government fish pages, Fisheries and Oceans Canada, NOAA Fisheries and others. Each card lists its own sources. They are a general guide, never a promise: fish behave differently from lake to lake.</p>
+  <p>The pictures on the fish cards are old prints in the public domain: Sherman F. Denton's plates from New York's fish and game reports (1896 to 1907), and plates from the United States Fish Commission and Bureau of Fisheries. Scan: Freshwater and Marine Image Bank, University of Washington, through Wikimedia Commons.</p>
   <ul class="links">
     <li><a href="https://doi.org/10.3390/fishes8010028">The weight study</a></li>
     <li><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 licence</a></li>
