@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js; style-src 'self'; img-src 'self' data: blob: https://engsjikbeqdkkpqwmcpn.supabase.co; font-src 'self'; connect-src 'self' https://engsjikbeqdkkpqwmcpn.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>LunkerTally Admin</title>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" integrity="sha384-15+MaZPOQzB6LgzespevqKOM2SRE6r5627BhWsFOtm0OQQS0adbw35Gsmt3mxPVE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
+  <script defer src="config.js"></script>
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <header class="band">
+    <div class="band-inner">
+      <img src="../bobber.png" alt="" width="44" height="44">
+      <div class="band-title">
+        <h1><span data-app>LunkerTally</span> Admin</h1>
+        <p class="band-sub">Owner only<span class="demo-tag"> · Demo numbers</span></p>
+      </div>
+      <div class="who" hidden>
+        <span id="who-email"></span>
+        <button type="button" class="btn glass small" data-signout>Log Out</button>
+      </div>
+    </div>
+    <svg class="waves back" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q12.5 12 25 22 T50 22 T75 22 T100 22 T125 22 T150 22 T175 22 T200 22 V40 H0 Z"/></svg>
+    <svg class="waves front" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 Q12.5 12 25 22 T50 22 T75 22 T100 22 T125 22 T150 22 T175 22 T200 22 V40 H0 Z"/></svg>
+  </header>
+
+  <main>
+    <section id="view-notset" class="card narrow" hidden>
+      <h2>This page isn't set up yet.</h2>
+      <p class="muted">It needs the project's address and publishable key, which <code>node scripts/site.mjs --publish</code> adds.</p>
+    </section>
+
+    <section id="view-broken" class="card narrow" hidden>
+      <h2>Something's off</h2>
+      <p id="broken-line" class="muted"></p>
+    </section>
+
+    <section id="view-signin" class="card narrow" hidden>
+      <h2>Log In</h2>
+      <p class="muted">With your <span data-app>LunkerTally</span> email and password.</p>
+      <form id="signin-form" class="form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" class="input" type="email" autocomplete="username" inputmode="email" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" class="input" type="password" autocomplete="current-password">
+        </div>
+        <p id="signin-error" class="error" role="alert"></p>
+        <button id="signin-button" type="submit" class="btn main wide">Log In</button>
+      </form>
+    </section>
+
+    <section id="view-refused" class="card narrow" hidden>
+      <h2>Owner only</h2>
+      <p>This page is for the <span data-app>LunkerTally</span> owner's account.</p>
+      <p id="refused-email" class="muted"></p>
+      <button type="button" class="btn quiet" data-signout>Log Out</button>
+    </section>
+
+    <div id="view-dash" hidden>
+      <div class="filters" role="group" aria-label="What the numbers cover">
+        <div class="filters-inner">
+          <div id="range" class="segs" role="group" aria-label="Range"></div>
+          <label class="switch" for="everyone">
+            <input id="everyone" class="switch-input" type="checkbox">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-text"><strong>Include my own use and test updates</strong></span>
+          </label>
+        </div>
+      </div>
+      <nav aria-label="Sections"><ul id="nav" class="nav"></ul></nav>
+      <div id="sections"></div>
+      <p class="foot">Counts come from anonymous app ids, never who someone is. Days are Toronto days.</p>
+    </div>
+  </main>
+</body>
+</html>
