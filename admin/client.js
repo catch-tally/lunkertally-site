@@ -95,6 +95,11 @@ function demoClient() {
       const rawFrom = from > addDays(to, -89) ? from : addDays(to, -89);
       return { section, from, to, rawFrom, clamped: rawFrom > from, everyone: Boolean(everyone), data: sliceDays(file.data ?? {}, from, to) };
     },
+    async admin_capacity() {
+      if (stranger()) throw fail('42501', 'not_owner');
+      if (oldServer()) throw fail('PGRST202', 'Could not find the function public.admin_capacity without parameters in the schema cache');
+      return fixture('capacity.json');
+    },
     async tournament_admin_list() {
       if (oldServer()) throw fail('PGRST202', 'Could not find the function public.tournament_admin_list without parameters in the schema cache');
       return structuredClone((await data()).list);

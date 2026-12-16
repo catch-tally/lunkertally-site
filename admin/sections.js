@@ -545,6 +545,8 @@ export function health(ctx, d) {
     dailyPart(ctx, 'Crashes per day', [{ name: 'Crashes', data: d.crashes, color: C.critical }], { kind: 'bar' }),
     countsPart(ctx, 'Crashes by screen', d.crashRoutes, null, { color: C.critical }),
   );
+  // Round J: the same groups as the daily #stats post, version and screen together.
+  if (d.crashWhere) grid(ctx, countsPart(ctx, 'Crashes by version and screen', d.crashWhere, null, { sub: 'Like "1.0.4 in Compete"', color: C.critical }));
 }
 
 const ENGAGEMENT = [

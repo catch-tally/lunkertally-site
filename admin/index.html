@@ -67,6 +67,14 @@
     </section>
 
     <div id="view-dash" hidden>
+      <section id="capacity" class="card capacity" aria-labelledby="h-capacity">
+        <h2 id="h-capacity">Capacity</h2>
+        <p class="blurb">How close the project is to the free plan's limits. Green under 70%, yellow from 70%, red from 90%.</p>
+        <p id="capacity-status" class="status" role="status">Loading...</p>
+        <div id="capacity-bars" class="cap-bars"></div>
+        <p id="capacity-line" class="cap-line"></p>
+        <p id="capacity-links" class="cap-links"></p>
+      </section>
       <div class="filters" role="group" aria-label="What the numbers cover">
         <div class="filters-inner">
           <div id="range" class="segs" role="group" aria-label="Range"></div>

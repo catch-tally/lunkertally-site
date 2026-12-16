@@ -6,6 +6,7 @@
 
 import { toCsv } from './csv.js';
 import { setupCharts } from './charts.js';
+import { loadCapacity } from './capacity-view.js';
 import { makeClient } from './client.js';
 import { errorWords, fmtDayLong, h, isMissingFunction, isNotOwner } from './lib.js';
 import * as S from './sections.js';
@@ -158,6 +159,8 @@ let running = 0;
 function buildDashboard() {
   if (sections.length) return;
   setupCharts();
+  // Round N: Capacity first, at the top. It doesn't follow the range: it's how full the project is now.
+  loadCapacity(api, config, () => refuse($('who-email').textContent));
   const rangeRow = $('range');
   for (const r of RANGES) {
     rangeRow.append(

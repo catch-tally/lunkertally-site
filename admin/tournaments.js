@@ -371,6 +371,8 @@ function entryCard(e, t, ctx) {
             reused.length ? `Yes: ${reused.map((r) => (r.entry_id ? (r.username ?? 'another entry') : 'their own older photo')).join(', ')}` : 'No',
           ),
           check('Code word that day', null, e.code_word ? `"${e.code_word}": is it on the board?` : 'Not needed'),
+          // Round L: friends who said they were there (I Was There). A hint: friends vouch for friends.
+          check('Friends who were there', null, list(e.vouches).length ? list(e.vouches).map((v) => v.username).join(', ') : 'None'),
           check('OK to share on socials', Boolean(e.socials_ok)),
         ),
         h(

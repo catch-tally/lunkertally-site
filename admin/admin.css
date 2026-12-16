@@ -308,3 +308,28 @@ details.tv[open] summary { margin-bottom: 6px; }
   .heat tbody th, .heat thead th.sr-col { width: 30px; }
   .heat td { height: 18px; border-radius: 3px; }
 }
+
+/* Round N: Capacity, at the top. Green under 70%, yellow from 70%, red from 90%: the word shows too,
+   so it never rests on colour alone. */
+.capacity { margin: 22px 20px 0; }
+.capacity .blurb { color: var(--muted); }
+.cap-bars { display: grid; gap: 16px; margin: 4px 0 14px; }
+.cap-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 6px; }
+.cap-label { font-weight: 700; }
+.cap-numbers { color: var(--muted); font-variant-numeric: tabular-nums; }
+.cap-level { margin-left: auto; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; }
+.cap-track { height: 10px; border-radius: 999px; background: var(--surface2); overflow: hidden; }
+.cap-fill { height: 100%; border-radius: 999px; }
+.cap-note { margin: 6px 0 0; color: var(--faint); font-size: 13px; }
+.level-green .cap-fill { background: var(--success); }
+.level-green .cap-level { background: rgba(76, 195, 138, 0.16); color: var(--success-ink); }
+.level-yellow .cap-fill { background: var(--warning); }
+.level-yellow .cap-level { background: rgba(251, 179, 21, 0.16); color: var(--warning); }
+.level-red .cap-fill { background: var(--critical); }
+.level-red .cap-level { background: rgba(220, 60, 61, 0.18); color: var(--danger-ink); }
+.cap-line { font-weight: 700; margin: 0 0 8px; }
+.cap-line.level-yellow { color: var(--warning); }
+.cap-line.level-red { color: var(--danger-ink); }
+.cap-links { color: var(--muted); font-size: 13px; margin: 0; }
+.cap-links a { color: var(--accent-soft); }
+@media (max-width: 560px) { .capacity { margin: 18px 14px 0; } }

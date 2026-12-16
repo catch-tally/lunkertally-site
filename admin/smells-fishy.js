@@ -6,7 +6,7 @@
 // how many there were, so marking everything Logged Later can't quietly buy a Fresh.
 //
 // Pure, so it's easy to test with made up patterns (clockwork vs natural bursts).
-export const FISHY_LABEL = { fresh: 'Fresh', off: 'A Bit Off', fishy: 'Smells Fishy' };
+export const FISHY_LABEL = { fresh: 'Fresh', off: 'A Bit Fishy', fishy: 'Smells Fishy' };
 export const HINT_NOT_PROOF = 'This is a hint, not proof.';
 /** Added when more than half were Logged Later. It never moves the meter. */
 export const MOSTLY_LATER = "Most of these were logged later, so this reading can't say much.";
@@ -153,7 +153,7 @@ export function smellsFishy(catches, words = ENGLISH_FISHY) {
     const total = catches.length;
     const note = (total - live.length) * 2 > total ? [words.mostlyLater] : [];
     if (live.length < 3)
-        return { level: 'fresh', reasons: note, kinds: [], looked_at: live.length, total };
+        return { level: 'fresh', reasons: note, kinds: [], weights: [], looked_at: live.length, total };
     const times = live.map((c) => new Date(c.caught_at).getTime());
     const findings = [
         clockwork(times, words),
@@ -168,6 +168,7 @@ export function smellsFishy(catches, words = ENGLISH_FISHY) {
         level: score >= 2 ? 'fishy' : score === 1 ? 'off' : 'fresh',
         reasons: [...findings.map((f) => f.reason), ...note],
         kinds: findings.map((f) => f.kind),
+        weights: findings.map((f) => f.weight),
         looked_at: live.length,
         total,
     };
