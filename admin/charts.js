@@ -88,7 +88,7 @@ export function part(title, { note, wide, sub } = {}) {
   const root = h(
     'article',
     { class: `part${wide ? ' wide' : ''}` },
-    h('h3', { text: title }),
+    h('h4', { text: title }),
     sub ? h('p', { class: 'sub', text: sub }) : null,
     note ? h('p', { class: 'note', text: note }) : null,
     body,

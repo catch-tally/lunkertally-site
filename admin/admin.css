@@ -152,7 +152,7 @@ input[type="datetime-local"].input { color-scheme: dark; }
 #sections { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 .section { padding-top: 28px; min-height: 120px; }
 .section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 0 0 12px; padding-top: 18px; border-top: 1px solid var(--line); }
-.section-head h2 { font-family: var(--head); font-weight: 800; font-size: 22px; line-height: 1.2; margin: 0; }
+.section-head h3 { font-family: var(--head); font-weight: 800; font-size: 19px; line-height: 1.2; margin: 0; }
 .blurb { margin: 4px 0 0; color: var(--muted); }
 .range-line { margin: 2px 0 0; color: var(--faint); font-size: 13px; }
 .range-line:empty { display: none; }
@@ -167,7 +167,7 @@ input[type="datetime-local"].input { color-scheme: dark; }
 
 /* A part: a card with a title. */
 .part { background: var(--surface); border-radius: 20px; padding: 16px 18px 14px; min-width: 0; }
-.part h3 { font-size: 16px; line-height: 1.3; margin: 0; font-weight: 800; }
+.part h4 { font-size: 16px; line-height: 1.3; margin: 0; font-weight: 800; }
 .part .sub { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
 .part .note {
   display: inline-block; margin: 6px 0 0; padding: 2px 9px; border-radius: 999px;
@@ -309,27 +309,121 @@ details.tv[open] summary { margin-bottom: 6px; }
   .heat td { height: 18px; border-radius: 3px; }
 }
 
-/* Round N: Capacity, at the top. Green under 70%, yellow from 70%, red from 90%: the word shows too,
-   so it never rests on colour alone. */
-.capacity { margin: 22px 20px 0; }
-.capacity .blurb { color: var(--muted); }
-.cap-bars { display: grid; gap: 16px; margin: 4px 0 14px; }
-.cap-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 6px; }
-.cap-label { font-weight: 700; }
-.cap-numbers { color: var(--muted); font-variant-numeric: tabular-nums; }
-.cap-level { margin-left: auto; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; }
-.cap-track { height: 10px; border-radius: 999px; background: var(--surface2); overflow: hidden; }
-.cap-fill { height: 100%; border-radius: 999px; }
-.cap-note { margin: 6px 0 0; color: var(--faint); font-size: 13px; }
-.level-green .cap-fill { background: var(--success); }
-.level-green .cap-level { background: rgba(76, 195, 138, 0.16); color: var(--success-ink); }
-.level-yellow .cap-fill { background: var(--warning); }
-.level-yellow .cap-level { background: rgba(251, 179, 21, 0.16); color: var(--warning); }
-.level-red .cap-fill { background: var(--critical); }
-.level-red .cap-level { background: rgba(220, 60, 61, 0.18); color: var(--danger-ink); }
+/* Round W1 (Dec 17, 2026): the page opens on "This week" and Capacity (both about now, above the
+   range buttons), then the sections in groups. Counts are big numbers with a trend line and the
+   change against the week before; anything that's a percent of a limit is a ring. */
+
+.top { max-width: 1180px; margin: 22px auto 0; padding: 0 20px; }
+.top-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 10px; }
+.top-head h2, .cap-head h2 { font-family: var(--head); font-weight: 800; font-size: 20px; line-height: 1.2; margin: 0; }
+.top .status { margin: 0 0 10px; }
+
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 172px), 1fr)); transition: opacity 0.2s; }
+.kpis.busy { opacity: 0.5; }
+.kpi {
+  position: relative; display: grid; align-content: start; gap: 2px; min-width: 0;
+  background: var(--surface); border-radius: 20px; padding: 14px 16px 12px;
+  color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow 0.15s, background 0.15s;
+}
+a.kpi:hover { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line-strong); }
+a.kpi:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+.kpi-label { color: var(--muted); font-size: 13px; font-weight: 700; }
+.kpi-value { font-family: var(--head); font-weight: 800; font-size: 30px; line-height: 1.1; margin-top: 2px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kpi-sub { color: var(--faint); font-size: 12px; line-height: 1.35; }
+.kpi-change { display: flex; align-items: baseline; gap: 5px; margin-top: 6px; font-size: 12.5px; font-weight: 700; line-height: 1.35; color: var(--muted); }
+.kpi-arrow { font-size: 13px; }
+.kpi-change.tone-good { color: var(--success-ink); }
+.kpi-change.tone-bad { color: var(--danger-ink); }
+.kpi-change.tone-flat { color: var(--muted); }
+.kpi-cap { align-content: start; }
+.kpi-ring { display: flex; align-items: center; gap: 10px; margin: 6px 0 4px; }
+.kpi-ring-words { display: grid; gap: 4px; min-width: 0; font-size: 13px; line-height: 1.25; }
+.kpi-ring-words strong { overflow-wrap: anywhere; }
+
+/* Sparkline: the weeks before quiet, the last week in amber, its last day a dot. */
+.spark-box { position: relative; height: 36px; margin-top: 8px; }
+.spark { display: block; width: 100%; height: 36px; overflow: visible; }
+.spark-area { fill: rgba(255, 181, 71, 0.08); stroke: none; }
+.spark-line { fill: none; stroke: var(--dim, #3A5068); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.spark-recent { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.spark-hit { fill: transparent; }
+.spark-hit:hover { fill: rgba(255, 255, 255, 0.06); }
+.spark-dot {
+  position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 2px var(--surface); pointer-events: none;
+}
+a.kpi:hover .spark-dot { box-shadow: 0 0 0 2px var(--raised); }
+
+/* Rings: a percent of a limit. The arc wears the level's colour; the word beside it says it too. */
+.ring { position: relative; flex: none; display: grid; place-items: center; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ring-track { fill: none; stroke: var(--surface2); }
+.ring-arc { fill: none; transition: stroke-dasharray 0.4s ease; }
+.ring-text { position: relative; font-family: var(--head); font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; }
+.kpi-ring .ring-text { font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .ring-arc { transition: none; } }
+
+.level-word {
+  justify-self: start; display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 2px 9px; border-radius: 999px;
+}
+.level-word.level-green { background: rgba(76, 195, 138, 0.16); color: var(--success-ink); }
+.level-word.level-yellow { background: rgba(251, 179, 21, 0.16); color: var(--warning); }
+.level-word.level-red { background: rgba(220, 60, 61, 0.18); color: var(--danger-ink); }
+
+/* Capacity. */
+.capacity { width: min(1140px, calc(100% - 40px)); margin: 16px auto 0; }
+.cap-head { margin-bottom: 10px; }
+.capacity .blurb { color: var(--muted); margin: 4px 0 0; }
+.cap-bars { margin: 4px 0 14px; display: grid; gap: 12px; }
+.cap-rings { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.cap-item { display: flex; align-items: center; gap: 14px; min-width: 0; background: var(--bg); border-radius: 16px; padding: 12px 14px; }
+.cap-words { display: grid; gap: 3px; min-width: 0; }
+.cap-label { font-weight: 700; line-height: 1.25; }
+.cap-numbers { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.cap-notes summary { cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 600; padding: 4px 0; width: max-content; }
+.cap-notes dl { margin: 8px 0 0; display: grid; grid-template-columns: minmax(120px, 200px) 1fr; gap: 6px 14px; font-size: 13px; }
+.cap-notes dt { font-weight: 700; }
+.cap-notes dd { margin: 0; color: var(--muted); }
 .cap-line { font-weight: 700; margin: 0 0 8px; }
 .cap-line.level-yellow { color: var(--warning); }
 .cap-line.level-red { color: var(--danger-ink); }
 .cap-links { color: var(--muted); font-size: 13px; margin: 0; }
 .cap-links a { color: var(--accent-soft); }
-@media (max-width: 560px) { .capacity { margin: 18px 14px 0; } }
+
+/* Groups: People, Catches and posts, Map spots and Pro, Crashes and speed. */
+.group { padding-top: 34px; }
+.group-head {
+  position: relative; background: var(--band); border-radius: 22px; padding: 18px 20px 16px; overflow: hidden;
+}
+.group-head::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 4px; border-radius: 0 4px 4px 0; background: var(--accent); }
+.group-head h2 { font-family: var(--head); font-weight: 800; font-size: 24px; line-height: 1.15; margin: 0; }
+.group-head .blurb { color: var(--band-ink); margin: 4px 0 0; }
+.group-links { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.group-links a {
+  display: inline-block; padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: var(--ink);
+  text-decoration: none; font-size: 13px; font-weight: 600;
+}
+.group-links a:hover { background: rgba(255, 255, 255, 0.18); }
+.group-links a:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+.group .section:first-of-type .section-head { border-top: 0; padding-top: 4px; }
+
+@media (max-width: 560px) {
+  .top { margin-top: 18px; padding: 0 14px; }
+  .kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi { padding: 12px 12px 10px; border-radius: 18px; }
+  .kpi-value { font-size: 24px; }
+  .kpi-sub { display: none; }
+  .kpi-cap .kpi-sub { display: block; }
+  .kpi-ring { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .capacity { width: calc(100% - 28px); margin-top: 14px; padding: 18px 14px; }
+  .cap-rings { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cap-item { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; }
+  .cap-item .ring { width: 72px !important; height: 72px !important; }
+  .cap-item .ring-text { font-size: 15px; }
+  .cap-notes dl { grid-template-columns: 1fr; }
+  .cap-notes dd { margin-bottom: 6px; }
+  .group { padding-top: 28px; }
+  .group-head { padding: 16px 16px 14px; border-radius: 18px; }
+  .group-head h2 { font-size: 21px; }
+}

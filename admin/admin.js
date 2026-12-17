@@ -3,6 +3,10 @@
 // numbers come from admin_stats(section, range_days, everyone) and the tournament functions,
 // which check the owner on the server (supabase/migrations/20261217020000_admin_stats.sql).
 // Sections load as they scroll into view, two at a time.
+//
+// Round W1 (Dec 17, 2026): the page opens on "This week" (the few numbers that matter most, each
+// with a trend line and the change against the week before) and Capacity as rings, both about
+// now, above the range buttons. Below them the sections sit in groups (GROUPS), same numbers.
 
 import { toCsv } from './csv.js';
 import { setupCharts } from './charts.js';
@@ -10,12 +14,13 @@ import { loadCapacity } from './capacity-view.js';
 import { makeClient } from './client.js';
 import { errorWords, fmtDayLong, h, isMissingFunction, isNotOwner } from './lib.js';
 import * as S from './sections.js';
+import { capacityTile, loadTop } from './top.js';
 import { tournaments } from './tournaments.js';
 
 const config = window.LT_ADMIN ?? {};
 const APP = config.appName || 'LunkerTally';
 
-/** Every section, in page order, with one line on what it answers. */
+/** Every section, with one line on what it answers. The page shows them in GROUPS' order. */
 export const SECTIONS = [
   { id: 'overview', title: 'Overview', blurb: 'Who opened the app, new installs, sign-ups, crashes and versions.' },
   { id: 'growth', title: 'Growth', blurb: 'Where people found out about us, and who stuck around.' },
@@ -34,6 +39,14 @@ export const SECTIONS = [
   { id: 'health', title: 'Health', blurb: 'Load times, failed loads and crashes.' },
   { id: 'engagement', title: 'Engagement', blurb: 'Everything else people do, added up.' },
   { id: 'tournaments', title: 'Tournaments', blurb: 'Entries, the entry funnel, and running tournaments.' },
+];
+
+/** The groups the sections sit in, in page order. Every section is in exactly one. */
+export const GROUPS = [
+  { id: 'people', title: 'People', blurb: 'Who uses the app, where they came from, and who comes back.', sections: ['overview', 'growth', 'first_week', 'retention', 'onboarding', 'regions', 'when', 'notifications'] },
+  { id: 'catches', title: 'Catches and posts', blurb: 'What people log, tally, like and enter.', sections: ['engagement', 'log', 'fish', 'tournaments'] },
+  { id: 'map', title: 'Map, spots and Pro', blurb: 'Fishing Spots, the lakes people miss, and the Pro features they tap.', sections: ['map', 'spots', 'missing', 'pro'] },
+  { id: 'crashes', title: 'Crashes and speed', blurb: 'Crashes, slow screens and failed loads.', sections: ['health'] },
 ];
 
 /** The renderer for each section (sections.js and tournaments.js). */
@@ -159,8 +172,10 @@ let running = 0;
 function buildDashboard() {
   if (sections.length) return;
   setupCharts();
-  // Round N: Capacity first, at the top. It doesn't follow the range: it's how full the project is now.
-  loadCapacity(api, config, () => refuse($('who-email').textContent));
+  const notOwner = () => refuse($('who-email').textContent);
+  // Round W1: This week, then Round N's Capacity, near the top. Neither follows the range: they're about now.
+  loadTop(api, state.everyone, notOwner);
+  loadCapacity(api, config, notOwner, capacityTile);
   const rangeRow = $('range');
   for (const r of RANGES) {
     rangeRow.append(
@@ -179,6 +194,7 @@ function buildDashboard() {
   }
   $('everyone').addEventListener('change', (ev) => {
     state.everyone = ev.currentTarget.checked;
+    loadTop(api, state.everyone, notOwner);
     refreshAll();
   });
   // Round I: the time-range bar sticks to the top and wraps to two or three lines on a phone. A jump
@@ -193,23 +209,39 @@ function buildDashboard() {
   }
   const nav = $('nav');
   const host = $('sections');
-  for (const s of SECTIONS) {
-    nav.append(h('li', null, h('a', { href: `#s-${s.id}`, text: s.title })));
-    const status = h('p', { class: 'status', role: 'status', text: 'Loads when you scroll here.' });
-    const body = h('div', { class: 'section-body' });
-    const download = h('button', { type: 'button', class: 'btn quiet small', text: 'Download CSV', disabled: true });
-    const range = h('p', { class: 'range-line' });
-    const el = h(
+  nav.append(h('li', null, h('a', { href: '#top', text: 'This week' })), h('li', null, h('a', { href: '#capacity', text: 'Capacity' })));
+  for (const g of GROUPS) {
+    const members = g.sections.map((id) => SECTIONS.find((s) => s.id === id)).filter(Boolean);
+    nav.append(h('li', null, h('a', { href: `#g-${g.id}`, text: g.title })));
+    const group = h(
       'section',
-      { id: `s-${s.id}`, class: 'section', 'aria-labelledby': `h-${s.id}` },
-      h('header', { class: 'section-head' }, h('div', null, h('h2', { id: `h-${s.id}`, text: s.title }), h('p', { class: 'blurb', text: s.blurb }), range), download),
-      status,
-      body,
+      { id: `g-${g.id}`, class: `group group-${g.id}`, 'aria-labelledby': `hg-${g.id}` },
+      h(
+        'header',
+        { class: 'group-head' },
+        h('h2', { id: `hg-${g.id}`, text: g.title }),
+        h('p', { class: 'blurb', text: g.blurb }),
+        members.length > 1 ? h('ul', { class: 'group-links', 'aria-label': `In ${g.title}` }, members.map((s) => h('li', null, h('a', { href: `#s-${s.id}`, text: s.title })))) : null,
+      ),
     );
-    host.append(el);
-    const sec = { ...s, el, body, status, range, download, loaded: false, queued: false, running: false, version: 0, charts: [], tables: [], env: null };
-    download.addEventListener('click', () => downloadCsv(sec));
-    sections.push(sec);
+    host.append(group);
+    for (const s of members) {
+      const status = h('p', { class: 'status', role: 'status', text: 'Loads when you scroll here.' });
+      const body = h('div', { class: 'section-body' });
+      const download = h('button', { type: 'button', class: 'btn quiet small', text: 'Download CSV', disabled: true });
+      const range = h('p', { class: 'range-line' });
+      const el = h(
+        'section',
+        { id: `s-${s.id}`, class: 'section', 'aria-labelledby': `h-${s.id}` },
+        h('header', { class: 'section-head' }, h('div', null, h('h3', { id: `h-${s.id}`, text: s.title }), h('p', { class: 'blurb', text: s.blurb }), range), download),
+        status,
+        body,
+      );
+      group.append(el);
+      const sec = { ...s, el, body, status, range, download, loaded: false, queued: false, running: false, version: 0, charts: [], tables: [], env: null };
+      download.addEventListener('click', () => downloadCsv(sec));
+      sections.push(sec);
+    }
   }
   const seen = new IntersectionObserver(
     (items) => {

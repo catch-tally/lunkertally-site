@@ -67,9 +67,21 @@
     </section>
 
     <div id="view-dash" hidden>
+      <section id="top" class="top" aria-labelledby="h-top">
+        <div class="top-head">
+          <h2 id="h-top">This week</h2>
+          <p id="top-range" class="range-line"></p>
+        </div>
+        <p id="top-status" class="status" role="status">Loading...</p>
+        <div id="top-tiles" class="kpis">
+          <div id="top-capacity" class="kpi kpi-cap"><span class="kpi-label">Capacity</span><span class="kpi-sub">Loading...</span></div>
+        </div>
+      </section>
       <section id="capacity" class="card capacity" aria-labelledby="h-capacity">
-        <h2 id="h-capacity">Capacity</h2>
-        <p class="blurb">How close the project is to the free plan's limits. Green under 70%, yellow from 70%, red from 90%.</p>
+        <div class="cap-head">
+          <h2 id="h-capacity">Capacity</h2>
+          <p class="blurb">How close the project is to the free plan's limits, right now. Green under 70%, yellow from 70%, red from 90%.</p>
+        </div>
         <p id="capacity-status" class="status" role="status">Loading...</p>
         <div id="capacity-bars" class="cap-bars"></div>
         <p id="capacity-line" class="cap-line"></p>
@@ -85,7 +97,7 @@
           </label>
         </div>
       </div>
-      <nav aria-label="Sections"><ul id="nav" class="nav"></ul></nav>
+      <nav aria-label="Groups"><ul id="nav" class="nav"></ul></nav>
       <div id="sections"></div>
       <p class="foot">Counts come from anonymous app ids, never who someone is. Days are Toronto days.</p>
     </div>

@@ -1,13 +1,18 @@
-// Round N, part 4: the Capacity section at the top of the admin page. The numbers come from
-// admin_capacity() (owner only on the server, like admin_stats); the bars, colours and the upgrade
+// Round N, part 4: the Capacity section near the top of the admin page. The numbers come from
+// admin_capacity() (owner only on the server, like admin_stats); the lines, levels and the upgrade
 // line from capacity.js, the same code the #stats post uses (supabase/functions/_shared/capacity.ts).
 // Data out (egress), Edge Function calls and Expo's numbers can't be read here without an account
 // token, so the page links to Supabase's and Expo's own usage pages instead.
+//
+// Round W1 (Dec 17, 2026): each line is a ring with its percent in the middle (every one is a
+// percent of its own limit), coloured by the level capacity.js gave it (green under 70%, yellow
+// from 70%, red from 90%), with the numbers and the level word beside it. What each line means
+// folds away under the rings.
 
 import { capacityBars, expoUsageUrl, readCapacity, SUPABASE_USAGE_URL, upgradeLine } from './capacity.js';
 import { errorWords, fmtTime, h, isMissingFunction, isNotOwner } from './lib.js';
-
-const WORD = { green: 'Green', yellow: 'Yellow', red: 'Red' };
+import { ring } from './top.js';
+import { LEVEL_WORD } from './viz.js';
 
 function link(href, text) {
   return h('a', { href, text, target: '_blank', rel: 'noopener noreferrer' });
@@ -25,29 +30,37 @@ function links(config) {
   return parts;
 }
 
-export function drawBar(bar) {
-  const width = `${Math.min(100, Math.max(bar.pct, bar.used > 0 ? 1 : 0))}%`;
+/** One Capacity line: the ring, its name, its numbers and its level in words. */
+export function drawRing(bar) {
   return h(
     'div',
-    { class: `cap-bar level-${bar.level}` },
+    { class: `cap-item level-${bar.level}`, title: bar.note },
+    ring(bar.pct, bar.level, { used: bar.used, label: bar.label }),
     h(
       'div',
-      { class: 'cap-top' },
+      { class: 'cap-words' },
       h('strong', { class: 'cap-label', text: bar.label }),
-      h('span', { class: 'cap-numbers', text: `${bar.usedText} of ${bar.limitText} · ${bar.pct}%` }),
-      h('span', { class: 'cap-level', text: WORD[bar.level] }),
+      h('span', { class: 'cap-numbers', text: `${bar.usedText} of ${bar.limitText}` }),
+      h('span', { class: `level-word level-${bar.level}`, text: LEVEL_WORD[bar.level] ?? 'Green' }),
     ),
-    h(
-      'div',
-      { class: 'cap-track', role: 'meter', 'aria-label': bar.label, 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(Math.min(100, bar.pct)) },
-      h('div', { class: 'cap-fill', style: { width } }),
-    ),
-    h('p', { class: 'cap-note', text: bar.note }),
   );
 }
 
-/** Loads and draws the section. Calls onNotOwner when the server says this isn't the owner. */
-export async function loadCapacity(api, config, onNotOwner) {
+/** What each line means, folded away under the rings. */
+function notes(bars) {
+  return h(
+    'details',
+    { class: 'cap-notes' },
+    h('summary', { text: 'What each one means' }),
+    h('dl', null, bars.map((b) => [h('dt', { text: b.label }), h('dd', { text: b.note })])),
+  );
+}
+
+/**
+ * Loads and draws the section. Calls onNotOwner when the server says this isn't the owner, and
+ * onBars with the lines once they're in (the top row's Capacity ring).
+ */
+export async function loadCapacity(api, config, onNotOwner, onBars = () => {}) {
   const status = document.getElementById('capacity-status');
   const barsEl = document.getElementById('capacity-bars');
   const line = document.getElementById('capacity-line');
@@ -59,12 +72,14 @@ export async function loadCapacity(api, config, onNotOwner) {
     const numbers = readCapacity(await api.rpc('admin_capacity'));
     if (!numbers) throw new Error('the server sent no numbers');
     const bars = capacityBars(numbers);
-    barsEl.replaceChildren(...bars.map(drawBar));
+    barsEl.replaceChildren(h('div', { class: 'cap-rings' }, bars.map(drawRing)), notes(bars));
     line.textContent = upgradeLine(bars);
     line.className = `cap-line level-${bars.some((b) => b.level === 'red') ? 'red' : bars.some((b) => b.level === 'yellow') ? 'yellow' : 'green'}`;
     status.textContent = numbers.at ? `Read ${fmtTime(numbers.at)}` : '';
+    onBars(bars);
   } catch (e) {
     if (isNotOwner(e)) return onNotOwner();
+    onBars([]);
     status.classList.add('error');
     if (isMissingFunction(e)) {
       status.textContent = "Capacity needs the next prod-setup (admin_capacity isn't on this server yet). Until then, the usage pages below have every number.";
@@ -72,7 +87,7 @@ export async function loadCapacity(api, config, onNotOwner) {
     }
     status.replaceChildren(
       `Couldn't load this: ${errorWords(e)} `,
-      h('button', { type: 'button', class: 'btn quiet small', text: 'Try Again', onclick: () => loadCapacity(api, config, onNotOwner) }),
+      h('button', { type: 'button', class: 'btn quiet small', text: 'Try Again', onclick: () => loadCapacity(api, config, onNotOwner, onBars) }),
     );
   }
 }
