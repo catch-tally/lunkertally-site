@@ -23,8 +23,53 @@
     nav, footer { display: flex; gap: 16px; flex-wrap: wrap; font-size: 15px; }
     footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 16px; }
   </style>
+  <link rel="preload" href="/fonts/ArchivoExpanded-ExtraBold-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+@font-face { font-family: "Archivo Expanded"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("/fonts/ArchivoExpanded-ExtraBold-latin.woff2") format("woff2"), url("/fonts/ArchivoExpanded-ExtraBold.ttf") format("truetype"); }
+.lt-page { --bg: #0B1621; --band: #103A55; --surface: #132232; --raised: #16293C; --line: #22364A; --line-strong: #2C445C;
+  --ink: #EEF3F7; --muted: #8FA2B5; --faint: #5E7389; --band-ink: #B9CFDF; --accent: #FFB547; --accent-soft: #FFD08A; --on-accent: #1F1404;
+  --head: "Archivo Expanded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+body.lt-page { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); }
+.lt-page a { color: var(--accent); }
+.lt-page a:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; border-radius: 6px; }
+.lt-nav { position: sticky; top: 0; z-index: 60; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; height: 60px; box-sizing: border-box;
+  padding: 0 max(18px, calc((100% - 1160px) / 2)); background: #0B1621; box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(44, 68, 92, 0.7); font-family: var(--body); }
+.lt-nav .lt-brand { display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font: 800 16px/1 var(--head); white-space: nowrap; }
+.lt-nav .lt-brand img { width: 30px; height: 30px; display: block; }
+.lt-nav nav { justify-self: end; display: block; margin: 0; padding: 0; border: 0; }
+.lt-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
+.lt-nav li { margin: 0; }
+.lt-nav nav a { display: block; color: var(--band-ink); font-weight: 700; font-size: 14px; line-height: 1; padding: 9px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.lt-nav nav a:hover, .lt-nav nav a[aria-current="page"] { color: var(--ink); background: rgba(255, 255, 255, 0.08); }
+.lt-nav .lt-cta { display: none; }
+@media (max-width: 359px) { .lt-nav .lt-brand span { display: none; } }
+@media (min-width: 700px) {
+  .lt-nav { grid-template-columns: 1fr auto 1fr; gap: 16px; height: 68px; padding: 0 max(32px, calc((100% - 1160px) / 2)); }
+  .lt-nav .lt-brand { font-size: 18px; }
+  .lt-nav .lt-brand img { width: 34px; height: 34px; }
+  .lt-nav nav { justify-self: center; }
+  .lt-nav ul { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+  .lt-nav nav a { padding: 9px 16px; }
+  .lt-nav .lt-cta { display: inline-block; justify-self: end; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 999px; padding: 10px 16px; font-weight: 800; font-size: 14px; line-height: 1; text-decoration: none; white-space: nowrap; }
+  .lt-nav .lt-cta:hover { background: var(--accent); color: var(--on-accent); }
+}
+.lt-foot { display: grid; gap: 22px; margin: 0; padding: 44px max(18px, calc((100% - 1160px) / 2)) 36px; background: #08111A; border-top: 1px solid var(--line); font-family: var(--body); }
+.lt-foot p { margin: 0; }
+.lt-foot .lt-foot-name { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 18px/1 var(--head); }
+.lt-foot .lt-foot-name img { width: 34px; height: 34px; display: block; }
+.lt-foot .lt-made { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.lt-foot .lt-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.lt-foot .lt-links a { color: var(--band-ink); font-weight: 600; font-size: 15px; text-decoration: none; }
+.lt-foot .lt-links a:hover { color: var(--ink); }
+.lt-foot .lt-legal-links a { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.lt-foot .lt-apple { color: var(--faint); font-size: 12px; }
+@media (min-width: 1000px) { .lt-foot { grid-template-columns: 1fr 1.3fr; align-items: start; column-gap: 40px; } .lt-foot .lt-wide { grid-column: 1 / -1; } }
+</style>
 </head>
-<body>
+<body class="lt-page">
+<header class="lt-nav"><a class="lt-brand" href="/"><img src="/bobber.png" width="30" height="30" alt=""><span>LunkerTally</span></a><nav aria-label="Principal"><ul><li><a href="/app/">Appli</a></li><li><a href="/pro/">Pro</a></li><li><a href="/fr/support.html">Aide</a></li></ul></nav><a class="lt-cta" href="https://apps.apple.com/ca/app/id6836994709">Obtenir l'appli</a></header>
 <main>
   <h1>Conseils de sécurité</h1>
   <p class="updated">LunkerTally. Version 1.1. Mis à jour le 19 novembre 2026.</p>
@@ -44,5 +89,6 @@
   <p>Dis à quelqu'un où tu vas pêcher et quand tu vas revenir.</p>
   <footer><a href="privacy.html">Politique de confidentialité</a><a href="terms.html">Conditions d'utilisation</a><a href="community.html">Règles de la communauté</a><a href="sources.html">Sources des données</a><a href="safety.html">Conseils de sécurité</a><a href="../safety.html" lang="en">English</a></footer>
 </main>
+<footer class="lt-foot"><div><a class="lt-foot-name" href="/"><img src="/bobber.png" width="34" height="34" alt=""><span>LunkerTally</span></a><p class="lt-made">Fait au Canada. <a href="mailto:hello@lunkertally.com">hello@lunkertally.com</a></p></div><div><p class="lt-links"><a href="/app/">Appli</a> <a href="/pro/">Pro</a> <a href="/fish/">Guide des poissons</a> <a href="/fr/support.html">Aide</a> <a href="mailto:hello@lunkertally.com">Nous joindre</a> <a href="/support.html" lang="en">English</a></p></div><p class="lt-links lt-legal-links lt-wide"><a href="/legal/fr/privacy.html">Politique de confidentialité</a> <a href="/legal/fr/terms.html">Conditions d'utilisation</a> <a href="/legal/fr/community.html">Règles de la communauté</a> <a href="/legal/fr/sources.html">Sources des données</a> <a href="/legal/fr/safety.html">Conseils de sécurité</a></p><p class="lt-apple lt-wide">Apple et le logo Apple sont des marques de commerce d'Apple Inc. App Store est une marque de service d'Apple Inc.</p></footer>
 </body>
 </html>
